@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <!-- Левая колонка: список топиков -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">📚 Топики</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for topic in topics %}
+                <a href="{{ url_for('lesson_list', topic_id=topic.id) }}" 
+                   class="list-group-item list-group-item-action {% if selected_topic and selected_topic.id == topic.id %}active{% endif %}">
+                    {{ topic.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <!-- Новая карточка: Чат с ботом -->
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">💬 Чат с ботом</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('chat') }}" class="list-group-item list-group-item-action">
+                    🤖 Перейти в чат
+                </a>
+            </div>
+        </div>
+        <div class="mt-3">
+            <a href="{{ url_for('lesson_list') }}" class="btn btn-outline-secondary btn-sm">Сбросить выбор</a>
+        </div>
+    </div>
+
+    <!-- Правая колонка: три ссылки (если выбран топик) -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">📖 Действия с топиком</h5>
+            </div>
+            <div class="card-body">
+                {% if selected_topic %}
+                    <h3>{{ selected_topic.name }}</h3>
+                    <hr>
+                    <div class="list-group">
+                        <a href="{{ url_for('topic_description', topic_id=selected_topic.id) }}" 
+                           class="list-group-item list-group-item-action">
+                           📝 Тема (описание)
+                        </a>
+                        <a href="{{ url_for('topic_words', topic_id=selected_topic.id) }}" 
+                           class="list-group-item list-group-item-action">
+                           📌 Слова к теме
+                        </a>
+                        <a href="{{ url_for('topic_tests', topic_id=selected_topic.id) }}" 
+                           class="list-group-item list-group-item-action">
+                           🧪 Тесты
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <h4>👈 Выберите топик из списка слева</h4>
+                        <p class="text-muted">Затем нажмите на одну из трёх кнопок выше.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

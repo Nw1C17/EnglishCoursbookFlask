@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ lesson.title }}</h2>
+<p>{{ lesson.description }}</p>
+
+<h4>Слова для изучения:</h4>
+<ul class="list-group mb-4">
+    {% for word in lesson.words %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <strong>{{ word.word }}</strong> — {{ word.translation }}
+        <span class="text-muted">{{ word.example }}</span>
+        <a href="/exercise/{{ lesson.id }}/{{ word.id }}" class="btn btn-sm btn-success">Тренировать</a>
+    </li>
+    {% endfor %}
+</ul>
+<a href="/lessons" class="btn btn-secondary">← К списку уроков</a>
+{% endblock %}

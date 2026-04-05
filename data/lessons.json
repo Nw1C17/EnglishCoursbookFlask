@@ -1,0 +1,24 @@
+{
+    "lessons": [
+      {
+        "id": 1,
+        "title": "В кафе",
+        "description": "Слова и фразы для заказа еды и напитков",
+        "words": [
+          { "id": 1, "word": "coffee", "translation": "кофе", "example": "I drink coffee every morning." },
+          { "id": 2, "word": "tea", "translation": "чай", "example": "Would you like some tea?" },
+          { "id": 3, "word": "bill", "translation": "счёт", "example": "Can I have the bill, please?" }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "В отеле",
+        "description": "Регистрация, просьбы, проблемы",
+        "words": [
+          { "id": 4, "word": "reservation", "translation": "бронь", "example": "I have a reservation under the name Smith." },
+          { "id": 5, "word": "key card", "translation": "ключ-карта", "example": "Your key card is for room 204." },
+          { "id": 6, "word": "check out", "translation": "выезжать", "example": "What time is check out?" }
+        ]
+      }
+    ]
+  }

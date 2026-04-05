@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-warning text-dark">
+        <h4>📌 Слова темы: {{ topic.name }}</h4>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item">слово 1 — перевод (пример)</li>
+            <li class="list-group-item">слово 2 — перевод (пример)</li>
+            <li class="list-group-item text-muted">... скоро появятся реальные слова</li>
+        </ul>
+        <div class="mt-3">
+            <a href="{{ url_for('lesson_list', topic_id=topic.id) }}" class="btn btn-secondary">← Назад к топику</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

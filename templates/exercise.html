@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        {% if message %}
+        <div class="alert alert-info">{{ message }}</div>
+        {% endif %}
+
+        {% if word %}
+        <h3 class="text-center mb-4">Как переводится слово:</h3>
+        <div class="word-card bg-light rounded">
+            {{ word.word }}
+        </div>
+        <form method="POST" class="mt-4">
+            <div class="mb-3">
+                <input type="text" name="answer" class="form-control form-control-lg" 
+                       placeholder="Введите перевод..." autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Проверить</button>
+        </form>
+        {% else %}
+        <div class="text-center">
+            <h4>Все слова этого урока выучены! 🎉</h4>
+            <a href="/lesson/{{ lesson.id }}" class="btn btn-outline-success mt-3">Вернуться к уроку</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if next_url and not word %}
+<div class="text-center mt-3">
+    <a href="{{ next_url }}" class="btn btn-secondary">Продолжить с другим словом</a>
+</div>
+{% endif %}
+{% endblock %}

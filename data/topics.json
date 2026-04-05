@@ -1,0 +1,64 @@
+{
+    "topics": [
+      {
+        "id": 1,
+        "title": "Present Simple",
+        "description": "Настоящее простое время",
+        "words": [
+          { "word": "always", "translation": "всегда", "example": "I always drink coffee." },
+          { "word": "usually", "translation": "обычно", "example": "She usually walks to work." },
+          { "word": "sometimes", "translation": "иногда", "example": "They sometimes play football." }
+        ],
+        "rules": "<h5>Когда используется Present Simple?</h5><ul><li>Факты: <em>The sun rises in the east.</em></li><li>Привычки: <em>I get up at 7 am.</em></li><li>Расписание: <em>The train leaves at 6 pm.</em></li></ul><h5>Формула:</h5><p>I/you/we/they + глагол<br>he/she/it + глагол + <strong>-s/-es</strong></p>",
+        "exercises": [
+          {
+            "type": "fill",
+            "question": "She ___ (go) to school every day.",
+            "answer": "goes"
+          },
+          {
+            "type": "choice",
+            "question": "They ___ playing tennis now? (выберите правильный вариант)",
+            "options": ["do", "does", "are"],
+            "answer": "do"
+          }
+        ],
+        "test": [
+          {
+            "question": "Выберите правильную форму: He ___ breakfast at 8 o'clock.",
+            "options": ["have", "has", "havs"],
+            "answer": "has"
+          },
+          {
+            "question": "Переведите: Я обычно читаю книги по вечерам.",
+            "type": "text",
+            "answer": "I usually read books in the evening"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Past Simple",
+        "description": "Прошедшее простое время",
+        "words": [
+          { "word": "yesterday", "translation": "вчера", "example": "I saw him yesterday." },
+          { "word": "last week", "translation": "на прошлой неделе", "example": "We visited Paris last week." }
+        ],
+        "rules": "<h5>Правильные и неправильные глаголы</h5><p>Правильные: +ed (worked, played)<br>Неправильные: вторая форма (go - went)</p>",
+        "exercises": [
+          {
+            "type": "fill",
+            "question": "I ___ (buy) a new car yesterday.",
+            "answer": "bought"
+          }
+        ],
+        "test": [
+          {
+            "question": "He ___ (go) to the cinema last night.",
+            "type": "text",
+            "answer": "went"
+          }
+        ]
+      }
+    ]
+  }

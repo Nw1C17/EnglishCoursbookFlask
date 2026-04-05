@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h4>📝 Описание темы: {{ topic.name }}</h4>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">Здесь будет краткое введение в тему, грамматические пояснения, диалоги и т.д.</p>
+        <a href="{{ url_for('lesson_list', topic_id=topic.id) }}" class="btn btn-secondary">← Назад к топику</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h4>🧪 Тесты по теме: {{ topic.name }}</h4>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-secondary">
+            Здесь будут упражнения: карточки, перевод, аудирование, выбор правильного варианта и т.д.
+        </div>
+        <a href="{{ url_for('lesson_list', topic_id=topic.id) }}" class="btn btn-secondary">← Назад к топику</a>
+    </div>
+</div>
+{% endblock %}

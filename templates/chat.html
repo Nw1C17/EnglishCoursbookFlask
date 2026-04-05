@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <!-- Левая колонка: ошибки -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">📝 Ошибки в диалоге</h5>
+            </div>
+            <div class="card-body" style="max-height: 70vh; overflow-y: auto;">
+                {% if errors %}
+                    {% for err in errors %}
+                    <div class="alert alert-warning small">
+                        <strong>❌ {{ err.original }}</strong><br>
+                        <span class="text-success">✓ {{ err.correction }}</span><br>
+                        <span class="text-muted">{{ err.explanation }}</span>
+                        <span class="badge bg-secondary float-end">{{ err.timestamp }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">Пока нет ошибок. Продолжайте диалог!</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <form method="POST" action="{{ url_for('clear_errors') }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Очистить ошибки</button>
+                </form>
+                <form method="POST" action="{{ url_for('clear_history') }}" class="mt-2">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Очистить всю историю</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка: чат -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🤖 Чат с ИИ-помощником (GigaChat)</h4>
+            </div>
+            <div class="card-body" style="min-height: 400px; max-height: 60vh; overflow-y: auto;">
+                <!-- Отображение всей истории диалога -->
+                {% if history %}
+                    {% for msg in history %}
+                        {% if msg.role == 'user' %}
+                            <div class="alert alert-primary">
+                                <strong>Вы:</strong> {{ msg.content }}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-secondary">
+                                <strong>Бот:</strong> {{ msg.content }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">Диалог пуст. Начните общение!</p>
+                {% endif %}
+
+                <!-- Отдельно недавний ответ бота (если нужно, но он уже есть в истории) -->
+                {% if bot_response and not history[-1].content == bot_response %}
+                    <div class="alert alert-secondary">
+                        <strong>Бот:</strong> {{ bot_response }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" class="mt-4">
+                    <div class="mb-3">
+                        <input type="text" name="message" class="form-control"
+                               placeholder="Напишите что-нибудь по-английски..."
+                               required autofocus>
+                    </div>
+                    <button type="submit" class="btn btn-success">Отправить</button>
+                    <a href="{{ url_for('chat') }}" class="btn btn-secondary">Обновить страницу</a>
+                </form>
+            </div>
+            <div class="card-footer text-muted">
+                💡 Совет: бот исправляет ошибки, но продолжает беседу. Ошибки отображаются слева.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
